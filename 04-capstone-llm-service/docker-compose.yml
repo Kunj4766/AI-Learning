@@ -1,0 +1,11 @@
+# Run with:  docker compose up --build
+# Reads variables from your local .env automatically.
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env          # provides ANTHROPIC_API_KEY, USE_MOCK, etc.
+    restart: unless-stopped

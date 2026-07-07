@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.md
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml

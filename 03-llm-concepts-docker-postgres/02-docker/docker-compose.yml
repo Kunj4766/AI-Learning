@@ -1,0 +1,28 @@
+# Run with:  docker compose up --build
+# Stop with: Ctrl+C, then `docker compose down`
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"          # host:container
+    environment:
+      APP_ENV: "docker-compose"
+    # If you add the database below, uncomment to wait for it:
+    # depends_on:
+    #   - db
+
+  # --- Uncomment to practice running Postgres alongside your app ---
+  # db:
+  #   image: pgvector/pgvector:pg16
+  #   environment:
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: postgres
+  #     POSTGRES_DB: appdb
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+
+# volumes:
+#   pgdata:
